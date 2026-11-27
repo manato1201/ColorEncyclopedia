@@ -1,0 +1,326 @@
+/*
+ * 詳細ページの共通の並び(DETAIL_LAYOUT_UNIFY_DESIGN_2026-11-27 段階 A)。
+ * 広い画面: 左 = 主役(色見本・可視化)、右 = パネル(ITEM・SPEC → ABOUT・NOTES・METHODS・RELATED)。
+ * 左右の幅は以前の「可視化 3 : 概要 2」のまま。
+ * 狭い画面(960px 未満): ITEM・SPEC → 主役 → ABOUT 以降 の順に縦に積む(題名を先に読める)。
+ * 見た目は既存のカード(紙・角なし・上の主色の線・灰の小見出し)に合わせる。
+ */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "top"
+    "main"
+    "bottom";
+  gap: var(--space-8);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 3fr) minmax(22rem, 2fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "main top"
+      "main bottom";
+  }
+}
+
+.sideTop {
+  grid-area: top;
+}
+
+.main {
+  grid-area: main;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.sideBottom {
+  grid-area: bottom;
+}
+
+.sideTop,
+.sideBottom {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* ---------- 前後の項目・一覧へ ---------- */
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.navButton,
+.navBack {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-interactive);
+  color: var(--accent-current);
+  font-family: var(--font-body);
+  transition:
+    background-color var(--dur-instant) var(--ease-move),
+    color var(--dur-instant) var(--ease-move);
+}
+
+.navButton {
+  width: 36px;
+  font-size: var(--text-body-sm);
+}
+
+.navBack {
+  padding: 0 var(--space-4);
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-caption);
+}
+
+.navButton:hover,
+.navBack:hover {
+  background: var(--accent-current);
+  color: var(--on-accent);
+}
+
+.navPos {
+  min-width: 5.5em;
+  text-align: center;
+  font-size: var(--text-caption);
+  color: var(--color-ink-muted);
+}
+
+.grow {
+  flex: 1;
+}
+
+/* ---------- パネル ---------- */
+
+.panel {
+  background: var(--color-paper);
+  border-radius: var(--radius-card);
+  border-top: 2px solid var(--accent-current);
+  padding: var(--space-6);
+  scroll-margin-top: 4rem;
+}
+
+.panelLabel,
+.subLabel {
+  font-family: var(--font-body);
+  font-weight: var(--weight-bold);
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-caption);
+  color: var(--color-ink-muted);
+  margin-bottom: var(--space-4);
+}
+
+.subLabel {
+  color: var(--accent-current);
+  margin-bottom: var(--space-3);
+}
+
+/* ITEM */
+.itemCategory {
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-caption);
+  color: var(--color-ink-muted);
+}
+
+.itemTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: var(--weight-regular);
+  line-height: 1.15;
+  margin: var(--space-2) 0 var(--space-1);
+}
+
+.itemSummary {
+  margin-top: var(--space-4);
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  line-height: 1.7;
+  color: var(--color-ink);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+/* SPEC */
+.spec {
+  display: flex;
+  flex-direction: column;
+}
+
+.specRow {
+  display: grid;
+  grid-template-columns: 7em minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-line);
+  align-items: baseline;
+}
+
+.specRow:last-child {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.specRow dt {
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-caption);
+  color: var(--color-ink-muted);
+}
+
+.specRow dd {
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  color: var(--color-ink);
+  min-width: 0;
+}
+
+.chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  max-width: 100%;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-interactive);
+  font-size: var(--text-caption);
+  color: var(--color-ink-muted);
+}
+
+/* 値は等幅・固定幅の半角で桁を揃える(.num と併用。空白を詰めない) */
+.chipValue {
+  font-size: 13px;
+  color: var(--accent-current);
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.chipSwatch {
+  align-self: center;
+  width: 0.9em;
+  height: 0.9em;
+  flex: none;
+  outline: 1px solid var(--swatch-stage);
+}
+
+.specAction {
+  margin-top: var(--space-4);
+}
+
+/* NOTES */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.card {
+  padding: var(--space-4);
+  border: 1px solid var(--color-line);
+  border-left-width: 3px;
+}
+
+.cardLook {
+  border-left-color: var(--accent-current);
+}
+
+.cardCaution {
+  border-left-color: var(--color-ink-muted);
+}
+
+.cardLabel {
+  margin-bottom: var(--space-2);
+  font-family: var(--font-body);
+  font-weight: var(--weight-bold);
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-caption);
+  color: var(--color-ink-muted);
+}
+
+.cardBody {
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  line-height: 1.7;
+  color: var(--color-ink);
+}
+
+.cardList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.cardList dt {
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-caption);
+  color: var(--accent-current);
+  margin-bottom: var(--space-1);
+}
+
+/* METHODS */
+.method + .method {
+  margin-top: var(--space-6);
+}
+
+/* RELATED */
+.linked {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.linkedLink {
+  display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-line);
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  color: var(--color-ink);
+}
+
+.linked li:last-child .linkedLink {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.linkedLink:hover {
+  color: var(--accent-current);
+}
+
+.linkedKind {
+  flex: none;
+  width: 3em;
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-caption);
+  color: var(--color-ink-muted);
+}
+
+.relatedBlock + .relatedBlock {
+  margin-top: var(--space-6);
+}

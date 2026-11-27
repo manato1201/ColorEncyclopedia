@@ -4,44 +4,6 @@
   margin: 0 auto;
 }
 
-.backLink {
-  display: inline-block;
-  font-family: var(--font-body);
-  font-size: var(--text-caption);
-  letter-spacing: var(--tracking-caption);
-  color: var(--color-ink-muted);
-  margin-bottom: var(--space-8);
-}
-
-.backLink:hover {
-  color: var(--accent-current);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.header {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  flex-wrap: wrap;
-  margin-bottom: var(--space-8);
-}
-
-.category {
-  font-family: var(--font-body);
-  font-size: var(--text-caption);
-  color: var(--color-ink-muted);
-  letter-spacing: var(--tracking-caption);
-}
-
-.title {
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 4vw, var(--text-heading-sm));
-  font-weight: var(--weight-regular);
-  line-height: var(--leading-heading-sm);
-  flex-basis: 100%;
-}
-
 .sectionLabel {
   font-family: var(--font-body);
   font-weight: var(--weight-bold);
@@ -51,25 +13,13 @@
   margin-bottom: var(--space-4);
 }
 
-.layout {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: var(--space-8);
-  align-items: start;
-}
-
-@media (max-width: 768px) {
-  .layout {
-    grid-template-columns: 1fr;
-  }
-}
-
 .visualPane {
   position: sticky;
   top: var(--space-6);
 }
 
-@media (max-width: 768px) {
+/* 縦積み(共通の並びの切り替え幅 960px 未満)では固定しない */
+@media (max-width: 959px) {
   .visualPane {
     position: static;
   }
@@ -82,10 +32,6 @@
   font-family: var(--font-body);
   color: var(--color-ink-muted);
   text-align: center;
-}
-
-.explainPane {
-  padding-top: var(--space-1);
 }
 
 .markdownBody {
@@ -132,8 +78,3 @@
   text-underline-offset: 0.15em;
 }
 
-.extra {
-  margin-top: var(--space-12);
-  padding-top: var(--space-8);
-  border-top: 1px solid var(--color-line);
-}
