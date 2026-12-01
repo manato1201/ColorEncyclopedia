@@ -57,7 +57,7 @@ function CardList({ items }: { items: Entrance[] }) {
     <ul className={styles.cards}>
       {items.map((entrance) => (
         <li key={entrance.href}>
-          <Link href={entrance.href} className={styles.card}>
+          <Link href={entrance.href} className={`${styles.card} oil-frame`}>
             <span className={`num ${styles.no}`}>{entrance.no}</span>
             <span className={styles.cardTitle}>{entrance.title}</span>
             <span className="subtitle">{entrance.titleEn}</span>

@@ -41,7 +41,7 @@ export function LandingHero({ stats, orbitSwatches }: LandingHeroProps) {
 
       <div className={styles.text}>
         <p className={styles.eyebrow}>COLOR ENCYCLOPEDIA</p>
-        <h1 id="landing-title" className={styles.title}>
+        <h1 id="landing-title" className={`${styles.title} oil-title`}>
           <GlitchText text="色を、" />
           <span className={styles.accentWord}>
             <GlitchText text="体系" />

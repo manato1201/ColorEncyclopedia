@@ -14,17 +14,17 @@ export interface DerivedTheme {
  * 描画されないダミーの背景色を基準にすると判定が実態と乖離するため、直接この値を使う。
  */
 export const PAGE_CANVAS_HEX: Record<ThemeMode, string> = {
-  light: "#E5E4E0",
-  dark: "#151412",
+  light: "#EBE5DA",
+  dark: "#1D1915",
 };
 
 /**
  * ページの上に載るカード(--color-paper)の色。ダークでは地より明るいので、地より厳しい基準になる。
- * 選択色の文字は、地とこのカードの両方の上で AA を満たす必要がある(ライトのカードは白で、地より易しい)。
+ * 選択色の文字は、地とこのカードの両方の上で AA を満たす必要がある(ライトのカードは地より明るい紙で、地より易しい)。
  */
 export const SURFACE_HEX: Record<ThemeMode, string> = {
-  light: "#FFFFFF",
-  dark: "#1F1E1B",
+  light: "#F7F3EA",
+  dark: "#2A241E",
 };
 
 /** AAを満たせない(無彩色に近い・白や黒に張り付いた)色のときに使う安全なテーマ。 */

@@ -148,7 +148,7 @@ export default async function ColorDetailPage({ params }: ColorDetailPageProps) 
             <span className={d.itemCategory}>
               {color.category} ・ {color.subcategory}
             </span>
-            <h1 className={d.itemTitle}>{color.name}</h1>
+            <h1 className={`${d.itemTitle} oil-title`}>{color.name}</h1>
             <p className="subtitle">{color.nameEn}</p>
             {color.summary ? <p className={d.itemSummary}>{color.summary}</p> : null}
           </DetailPanel>
@@ -178,7 +178,7 @@ export default async function ColorDetailPage({ params }: ColorDetailPageProps) 
             <SwatchStage hex={colorValue?.hex} size={160} />
             {color.palette ? (
               <section id="sec-palette" className={styles.palette} aria-labelledby="palette-heading">
-                <h2 id="palette-heading" className={styles.sectionLabel}>
+                <h2 id="palette-heading" className={`${styles.sectionLabel} oil-plate`}>
                   PALETTE 見本(自作の配色。名前とHEXを併記)
                 </h2>
                 <PaletteSwatches items={color.palette} />
@@ -187,7 +187,7 @@ export default async function ColorDetailPage({ params }: ColorDetailPageProps) 
           </div>
 
           <section id="sec-visual" className={styles.visualPane} aria-labelledby="visual-heading">
-            <h2 id="visual-heading" className={styles.sectionLabel}>
+            <h2 id="visual-heading" className={`${styles.sectionLabel} oil-plate`}>
               VISUALIZE 可視化
             </h2>
             <ColorEntryVisual id={id} name={color.name} hex={colorValue?.hex} palette={color.palette} />
@@ -238,7 +238,7 @@ export default async function ColorDetailPage({ params }: ColorDetailPageProps) 
       {demoHex ? (
         <div className={styles.tools}>
           <section id="sec-live" className={styles.tool} aria-labelledby="live-heading">
-            <h2 id="live-heading" className={styles.sectionLabel}>
+            <h2 id="live-heading" className={`${styles.sectionLabel} oil-plate`}>
               LIVE 3つの属性を1つずつ動かす(デモ用の色 {demoHex})
             </h2>
             <ColorMotionPreview hex={demoHex} />
@@ -249,21 +249,21 @@ export default async function ColorDetailPage({ params }: ColorDetailPageProps) 
       {colorValue ? (
         <div className={styles.tools}>
           <section id="sec-live" className={styles.tool} aria-labelledby="live-heading">
-            <h2 id="live-heading" className={styles.sectionLabel}>
+            <h2 id="live-heading" className={`${styles.sectionLabel} oil-plate`}>
               LIVE 彩度・明度・色相を1つずつ動かす
             </h2>
             <ColorMotionPreview hex={colorValue.hex} />
           </section>
 
           <section id="sec-systems" className={styles.tool} aria-labelledby="systems-heading">
-            <h2 id="systems-heading" className={styles.sectionLabel}>
+            <h2 id="systems-heading" className={`${styles.sectionLabel} oil-plate`}>
               SYSTEMS 同じ色を別の方式で並べる
             </h2>
             <ColorSystemsVisualizer hex={colorValue.hex} />
           </section>
 
           <section id="sec-contrast" className={styles.tool} aria-labelledby="contrast-heading">
-            <h2 id="contrast-heading" className={styles.sectionLabel}>
+            <h2 id="contrast-heading" className={`${styles.sectionLabel} oil-plate`}>
               CONTRAST WCAGコントラスト比を確認する
             </h2>
             <ContrastVisualizer initialForeground={colorValue.hex} initialBackground="#FFFFFF" />

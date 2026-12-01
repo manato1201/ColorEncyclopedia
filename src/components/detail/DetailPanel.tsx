@@ -28,11 +28,11 @@ export function DetailPanel({
   return (
     <section
       id={id}
-      className={`${styles.panel} stagger${className ? ` ${className}` : ""}`}
+      className={`${styles.panel} oil-frame stagger${className ? ` ${className}` : ""}`}
       style={{ "--i": index } as CSSProperties}
       aria-labelledby={headingId}
     >
-      <h2 id={headingId} className={styles.panelLabel}>
+      <h2 id={headingId} className={`${styles.panelLabel} oil-plate`}>
         {label}
       </h2>
       {children}

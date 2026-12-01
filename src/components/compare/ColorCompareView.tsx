@@ -54,7 +54,7 @@ export function ColorCompareView({ colors }: ColorCompareViewProps) {
     <div className={styles.view}>
       <header className={styles.header}>
         <span className={styles.eyebrow}>COMPARE</span>
-        <h1 className={styles.title}>色を比較</h1>
+        <h1 className={`${styles.title} oil-title`}>色を比較</h1>
         <p className="subtitle">Compare Colors</p>
         <p className={styles.lead}>
           左の一覧から最大{MAX_COMPARE_SELECTED}件の色を選ぶと、見本・数値・コントラスト比を並べて確認できます。
@@ -94,7 +94,7 @@ export function ColorCompareView({ colors }: ColorCompareViewProps) {
               {selected.map((c) => (
                 <li
                   key={c.id}
-                  className={`${styles.card} stagger`}
+                  className={`${styles.card} oil-frame oil-frame--thin stagger`}
                   style={{ "--i": selected.indexOf(c) } as React.CSSProperties}
                 >
                   <div className={styles.cardHead}>
@@ -133,7 +133,7 @@ export function ColorCompareView({ colors }: ColorCompareViewProps) {
 
           {pairs.length > 0 ? (
             <section className={styles.section} aria-labelledby="cmp-contrast">
-              <h2 id="cmp-contrast" className={styles.sectionLabel}>
+              <h2 id="cmp-contrast" className={`${styles.sectionLabel} oil-plate`}>
                 CONTRAST 各ペアのWCAGコントラスト比
               </h2>
               <ul className={styles.pairList}>
@@ -160,7 +160,7 @@ export function ColorCompareView({ colors }: ColorCompareViewProps) {
 
           {withColorValue.length > 0 ? (
             <section className={styles.section} aria-labelledby="cmp-lab">
-              <h2 id="cmp-lab" className={styles.sectionLabel}>
+              <h2 id="cmp-lab" className={`${styles.sectionLabel} oil-plate`}>
                 LAB 彩度・明度を動かして比べる
               </h2>
               <ColorTuneLab key={withColorValue[0].id} name={withColorValue[0].name} hex={withColorValue[0].colorValue!.hex} />
@@ -169,7 +169,7 @@ export function ColorCompareView({ colors }: ColorCompareViewProps) {
 
           {withColorValue.length > 0 ? (
             <section className={styles.section} aria-labelledby="cmp-systems">
-              <h2 id="cmp-systems" className={styles.sectionLabel}>
+              <h2 id="cmp-systems" className={`${styles.sectionLabel} oil-plate`}>
                 SYSTEMS 同じ色を別の方式で並べる
               </h2>
               <div className={styles.visualGrid}>
@@ -187,7 +187,7 @@ export function ColorCompareView({ colors }: ColorCompareViewProps) {
 
           {withColorValue.length > 0 ? (
             <section className={styles.section} aria-labelledby="cmp-space">
-              <h2 id="cmp-space" className={styles.sectionLabel}>
+              <h2 id="cmp-space" className={`${styles.sectionLabel} oil-plate`}>
                 SPACE 色立体の中で位置を比べる
               </h2>
               <Color3DVisualizer
@@ -200,7 +200,7 @@ export function ColorCompareView({ colors }: ColorCompareViewProps) {
 
           {visualized.length > 0 ? (
             <section className={styles.section} aria-labelledby="cmp-visual">
-              <h2 id="cmp-visual" className={styles.sectionLabel}>
+              <h2 id="cmp-visual" className={`${styles.sectionLabel} oil-plate`}>
                 VISUALIZE 色相環・配色理論を見比べる
               </h2>
               <div className={styles.visualGrid}>
@@ -218,7 +218,7 @@ export function ColorCompareView({ colors }: ColorCompareViewProps) {
 
           {withColorValue.length > 0 ? (
             <section className={styles.section} aria-labelledby="cmp-harmony">
-              <h2 id="cmp-harmony" className={styles.sectionLabel}>
+              <h2 id="cmp-harmony" className={`${styles.sectionLabel} oil-plate`}>
                 HARMONY 調和の選び方を並べる
               </h2>
               <HarmonySets
@@ -230,7 +230,7 @@ export function ColorCompareView({ colors }: ColorCompareViewProps) {
           ) : null}
 
           <section className={styles.section} aria-labelledby="cmp-chroma">
-            <h2 id="cmp-chroma" className={styles.sectionLabel}>
+            <h2 id="cmp-chroma" className={`${styles.sectionLabel} oil-plate`}>
               CHROMA 同じ明度でも、色相で出せる鮮やかさは違う
             </h2>
             <ChromaLab />

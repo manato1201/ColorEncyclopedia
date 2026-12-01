@@ -10,7 +10,7 @@ export default function NotFound() {
   return (
     <div className={styles.page}>
       <NotFoundDigits />
-      <h1 className={styles.title}>ページが見つかりません</h1>
+      <h1 className={`${styles.title} oil-title`}>ページが見つかりません</h1>
       <p className="subtitle">Page Not Found</p>
       <p className={styles.lead}>
         URLが間違っているか、ページが移動した可能性があります。図鑑の入口から探してみてください。

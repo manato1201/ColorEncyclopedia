@@ -68,7 +68,7 @@ export default async function ShapeDetailPage({ params }: ShapeDetailPageProps) 
             <span className={d.itemCategory}>
               {shape.category} ・ {shape.subcategory}
             </span>
-            <h1 className={d.itemTitle}>{shape.name}</h1>
+            <h1 className={`${d.itemTitle} oil-title`}>{shape.name}</h1>
             <p className="subtitle">{shape.nameEn}</p>
             {shape.summary ? <p className={d.itemSummary}>{shape.summary}</p> : null}
           </DetailPanel>
@@ -85,7 +85,7 @@ export default async function ShapeDetailPage({ params }: ShapeDetailPageProps) 
 
         <div className={d.main}>
           <section className={styles.visualPane} aria-labelledby="visual-heading">
-            <h2 id="visual-heading" className={styles.sectionLabel}>
+            <h2 id="visual-heading" className={`${styles.sectionLabel} oil-plate`}>
               VISUALIZE 作図手順の可視化
             </h2>
             {hasShapeVisualizer(id) ? (

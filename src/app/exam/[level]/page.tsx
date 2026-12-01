@@ -30,7 +30,7 @@ export default async function ExamLevelPage({ params }: ExamLevelPageProps) {
       </Link>
       <header className={styles.header}>
         <p className={styles.eyebrow}>EXAM {level}</p>
-        <h1 className={styles.title}>{level} 問題演習</h1>
+        <h1 className={`${styles.title} oil-title`}>{level} 問題演習</h1>
       </header>
       {questions.length === 0 ? (
         <div className={styles.emptyState}>この級の問題は準備中です。</div>

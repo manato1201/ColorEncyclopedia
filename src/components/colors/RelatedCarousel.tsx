@@ -82,7 +82,7 @@ export function RelatedCarousel({ items }: { items: RelatedColor[] }) {
         {items.map((item, index) => (
           <li
             key={item.id}
-            className={`${styles.card} stagger`}
+            className={`${styles.card} oil-frame oil-frame--thin stagger`}
             style={{ "--i": index } as React.CSSProperties}
           >
             <ColorSwatch hex={item.hex} size={40} />

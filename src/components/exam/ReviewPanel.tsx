@@ -19,8 +19,8 @@ export function ReviewPanel() {
     summary.attemptsTotal > 0 ? Math.round((summary.correctTotal / summary.attemptsTotal) * 100) : null;
 
   return (
-    <section className={styles.panel} aria-labelledby="review-heading">
-      <h2 id="review-heading" className={styles.panelLabel}>
+    <section className={`${styles.panel} oil-frame`} aria-labelledby="review-heading">
+      <h2 id="review-heading" className={`${styles.panelLabel} oil-plate`}>
         REVIEW 復習
       </h2>
       <dl className={styles.stats}>

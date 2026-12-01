@@ -9,12 +9,13 @@
  */
 :root {
   /* コアカラー(固定) */
-  --color-parchment: #e5e4e0;
-  --color-ink: #1d1d1d;
-  --color-paper: #ffffff;
-  --color-ash: #bfbebe;
-  --color-stone: #cdcdc9;
-  --color-ink-muted: #65645f; /* 地 #e5e4e0 で 4.66:1・白で 5.93:1(旧 #706f6b は地で 3.95:1 で足りなかった) */
+  /* 油彩(SKIN_OIL_H22_DESIGN_2026-12-01): 地 = 画廊の壁、紙 = 下塗りしたキャンバス */
+  --color-parchment: #ebe5da;
+  --color-ink: #231d16;
+  --color-paper: #f7f3ea;
+  --color-ash: #c2b7a5;
+  --color-stone: #d6ccba;
+  --color-ink-muted: #5f5547; /* 地・紙・札の上で 4.5:1 以上(DESIGN.md §3.2) */
 
   /* セマンティックカラー(固定・選択色に連動しない) */
   --color-accent-green: #2f6844; /* 緑は「正解・確定」だけに使う(docs/ui-rules.md) */
@@ -59,11 +60,15 @@
    * 同じく幾何学的な性格を持つ「Zen Kaku Gothic New」を代替とし、見出し・本文・ラベルすべてに
    * 単一書体として使う(第二書体を持ち込まない、というOFF+BRANDの原則を踏襲)。
    */
-  --font-display:
+  /* 油彩(DESIGN.md §2): 見出し・題名・名前・ロゴは明朝(--font-display = --font-serif)、本文・ラベルはゴシック */
+  --font-gothic:
     var(--font-display-raw), "Hiragino Kaku Gothic ProN", sans-serif;
+  --font-serif:
+    var(--font-serif-raw), "Yu Mincho", "Hiragino Mincho ProN", serif;
+  --font-display: var(--font-serif);
   --font-display-en: var(--font-display);
-  --font-body: var(--font-display);
-  --font-mono: var(--font-display);
+  --font-body: var(--font-gothic);
+  --font-mono: var(--font-gothic);
   /* 数値(HEX・RGB・HSV・Lab・コントラスト比)専用の等幅スタック。桁を揃えて読み比べるため(docs/ui-rules.md)。
      Webフォントは読み込まず、端末の等幅フォントを使う。 */
   --font-num:
@@ -114,6 +119,27 @@
   --radius-interactive: 10px;
 
   --page-max-width: 1400px;
+
+  /* ---------- 油彩の額縁・札(テーマ色 --accent-current から明暗を作る) ---------- */
+  --oil-light: rgba(255, 244, 214, 0.55); /* スポットライト */
+  --oil-frame-hi: color-mix(in srgb, var(--accent-current) 55%, #fff);
+  --oil-frame: var(--accent-current);
+  --oil-frame-lo: color-mix(in srgb, var(--accent-current) 45%, #000);
+  --oil-frame-image: linear-gradient(
+    135deg,
+    var(--oil-frame-hi),
+    var(--oil-frame) 30%,
+    var(--oil-frame-lo) 55%,
+    var(--oil-frame) 75%,
+    var(--oil-frame-hi)
+  );
+  --oil-frame-width: 10px;
+  --oil-plate-bg: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent-current) 16%, var(--color-paper)),
+    color-mix(in srgb, var(--accent-current) 28%, var(--color-paper))
+  );
+  --oil-plate-ink: var(--color-ink);
 }
 
 /*
@@ -124,18 +150,18 @@
  */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-parchment: #151412;
-  --color-ink: #ece9e2;
-  --color-paper: #1f1e1b;
-  --color-ash: #4a4843;
-  --color-stone: #2d2b28;
-  --color-ink-muted: #a3a099;
+  --color-parchment: #1d1915;
+  --color-ink: #efe7d8;
+  --color-paper: #2a241e;
+  --color-ash: #4d4338;
+  --color-stone: #352e26;
+  --color-ink-muted: #b3a690;
+  --oil-light: rgba(255, 226, 170, 0.1);
   --color-accent-green: #6fcf97;
   --color-negative: #e07a68;
   --on-accent: #151412;
   --shape-guide: #6a675f;
 }
-
 
 /* 動きの規則(DESIGN.md「動き」)。これから足す動きは、時間とイージングをここから使う(既存の CSS は触らない。触るときに寄せる)。
    動かすのは transform と opacity だけ。動きを減らす設定では、下のグローバルな規則がすぐ切り替えにする。 */
@@ -171,7 +197,11 @@ body {
 
 body {
   min-height: 100%;
-  background: var(--color-parchment);
+  /* 画廊の壁: 上からのスポットライト(固定) */
+  background:
+    radial-gradient(90% 55% at 50% -10%, var(--oil-light), transparent 70%)
+      fixed,
+    var(--color-parchment);
   color: var(--color-ink);
   font-family: var(--font-body);
   font-weight: var(--weight-regular);
@@ -180,15 +210,26 @@ body {
   position: relative;
 }
 
-/* 紙の質感を思わせる、ごく淡いグレインテクスチャ(彩度を持たない = 単色主義を崩さない) */
+/* キャンバスの織り目(縦横の細い縞)+絵具のむら(彩度のないノイズ) */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch' result='noise'/><feColorMatrix in='noise' type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  opacity: 0.07;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      var(--color-ink) 0 1px,
+      transparent 1px 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      var(--color-ink) 0 1px,
+      transparent 1px 4px
+    ),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
 }
 
 * {
@@ -217,7 +258,7 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-display);
+  font-family: var(--font-serif);
   font-weight: var(--weight-regular);
   letter-spacing: 0.013em;
   color: var(--accent-current);
@@ -252,14 +293,15 @@ h4 {
  * 動きを減らす設定では、遅延ごと無効にして最初から表示する(アニメーションは付けない)。
  */
 .stagger {
-  animation: stagger-in 0.4s ease-out both;
+  animation: stagger-in 0.56s var(--ease-out) both;
   animation-delay: calc(min(var(--i, 0), 12) * 40ms);
 }
 
 @keyframes stagger-in {
   from {
+    /* 油彩: 壁に掛かるように、少し上から傾いて降りる */
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(-8px) rotate(-0.6deg);
   }
   to {
     opacity: 1;
@@ -271,4 +313,78 @@ h4 {
   .stagger {
     animation: none;
   }
+}
+
+/* ===================================================================== */
+/* 油彩の共通部品(SKIN_OIL_H22_DESIGN_2026-12-01 §1)。.stagger と同じく、 */
+/* 部品の className に足して使う。部品側の border などより優先させるため  */
+/* `html .oil-*` で 1 段だけ強くしている。                                */
+/* ===================================================================== */
+
+/* 額縁: テーマ色の 5 段のグラデーション+内側の影(キャンバスの縁) */
+html .oil-frame {
+  border: var(--oil-frame-width) solid transparent;
+  border-image: var(--oil-frame-image) 1;
+  border-radius: 0;
+  background-color: var(--color-paper);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.3),
+    inset 0 0 18px rgba(0, 0, 0, 0.14),
+    0 14px 26px -16px rgba(0, 0, 0, 0.55);
+}
+html .oil-frame--thin {
+  --oil-frame-width: 6px;
+}
+@media (max-width: 640px) {
+  html .oil-frame {
+    --oil-frame-width: 6px;
+  }
+}
+
+/* 題名札: テーマ色を薄く混ぜた札+明朝(見出しのラベル) */
+html .oil-plate {
+  display: block;
+  width: fit-content;
+  padding: 2px 10px;
+  background: var(--oil-plate-bg);
+  color: var(--oil-plate-ink);
+  font-family: var(--font-serif);
+  letter-spacing: 0.12em;
+  border-radius: 1px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* 題名: 明朝+下に一筆(テーマ色)。一筆は左から引かれる(1 回きり) */
+html .oil-title {
+  font-family: var(--font-serif);
+}
+.oil-title::after {
+  content: "";
+  display: block;
+  width: min(100%, 9em);
+  height: 0.3em;
+  max-height: 12px;
+  margin-top: 6px;
+  background: var(--accent-current);
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'><path d='M2 12 C40 4 80 15 120 9 S210 3 298 10 L296 15 C220 9 150 19 100 15 S30 13 4 17 Z'/></svg>")
+    center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'><path d='M2 12 C40 4 80 15 120 9 S210 3 298 10 L296 15 C220 9 150 19 100 15 S30 13 4 17 Z'/></svg>")
+    center / 100% 100% no-repeat;
+  transform-origin: left;
+  animation: oil-stroke 0.7s 0.2s var(--ease-out) both;
+}
+@keyframes oil-stroke {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* 色見本の外枠: テーマ色の細い額縁(4px+1px)。見本の中と周りの中立灰は変えない */
+html .oil-swatch {
+  box-shadow:
+    0 0 0 4px var(--oil-frame),
+    0 0 0 5px var(--oil-frame-lo),
+    0 10px 20px -10px rgba(0, 0, 0, 0.55);
 }

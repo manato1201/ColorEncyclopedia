@@ -31,7 +31,7 @@ export function ShapeCompareView({ shapes }: ShapeCompareViewProps) {
     <div className={styles.view}>
       <header className={styles.header}>
         <span className={styles.eyebrow}>COMPARE</span>
-        <h1 className={styles.title}>図形を比較</h1>
+        <h1 className={`${styles.title} oil-title`}>図形を比較</h1>
         <p className="subtitle">Compare Shapes</p>
         <p className={styles.lead}>
           左の一覧から最大{MAX_COMPARE_SELECTED}件の図形を選ぶと、概要と作図手順を並べて確認できます。
@@ -66,7 +66,7 @@ export function ShapeCompareView({ shapes }: ShapeCompareViewProps) {
               {selected.map((s) => (
                 <li
                   key={s.id}
-                  className={`${styles.card} stagger`}
+                  className={`${styles.card} oil-frame oil-frame--thin stagger`}
                   style={{ "--i": selected.indexOf(s) } as React.CSSProperties}
                 >
                   <div className={styles.cardHead}>
@@ -94,7 +94,7 @@ export function ShapeCompareView({ shapes }: ShapeCompareViewProps) {
 
           {visualized.length > 0 ? (
             <section className={styles.section} aria-labelledby="cmp-shape-visual">
-              <h2 id="cmp-shape-visual" className={styles.sectionLabel}>
+              <h2 id="cmp-shape-visual" className={`${styles.sectionLabel} oil-plate`}>
                 VISUALIZE 作図手順を見比べる
               </h2>
               <div className={styles.visualGrid}>

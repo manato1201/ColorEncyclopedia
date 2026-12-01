@@ -80,7 +80,7 @@ export function CatalogView<T extends CatalogItem>({
     <div className={styles.page}>
       <header className={styles.header}>
         <p className={styles.eyebrow}>{eyebrow}</p>
-        <h1 className={styles.title}>{title}</h1>
+        <h1 className={`${styles.title} oil-title`}>{title}</h1>
         <p className="subtitle">{titleEn}</p>
         <p className={styles.lead}>{lead}</p>
         <p className={styles.countLine}>
@@ -107,7 +107,7 @@ export function CatalogView<T extends CatalogItem>({
           />
         </aside>
 
-        <section className={styles.preview} ref={previewRef} aria-label="選択中の項目">
+        <section className={`${styles.preview} oil-frame`} ref={previewRef} aria-label="選択中の項目">
           <div className={styles.previewBody}>{renderPreview(selected)}</div>
           <div className={styles.actions}>{renderActions(selected)}</div>
         </section>

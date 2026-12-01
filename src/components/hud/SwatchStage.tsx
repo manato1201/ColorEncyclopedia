@@ -17,7 +17,7 @@ type SwatchStageProps = {
  */
 export function SwatchStage({ hex, size = 200, icon }: SwatchStageProps) {
   return (
-    <div className={styles.stage} style={{ width: size, height: size }}>
+    <div className={`${styles.stage} oil-swatch`} style={{ width: size, height: size }}>
       {hex ? (
         <span
           className={styles.color}

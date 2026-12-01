@@ -13,7 +13,7 @@ export default function ExamReviewPage() {
       </Link>
       <header className={styles.header}>
         <p className={styles.eyebrow}>EXAM REVIEW</p>
-        <h1 className={styles.title}>復習</h1>
+        <h1 className={`${styles.title} oil-title`}>復習</h1>
         <p className="subtitle">Spaced Review</p>
       </header>
       <ReviewSession />

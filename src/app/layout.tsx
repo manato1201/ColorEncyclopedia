@@ -1,17 +1,23 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Zen_Kaku_Gothic_New } from "next/font/google";
+import { Zen_Kaku_Gothic_New, Zen_Old_Mincho } from "next/font/google";
 import "./globals.css";
 import { AppShell } from "@/components/hud/AppShell";
 import { ThemeFromColorProvider } from "@/components/theme/ThemeFromColorProvider";
 import { THEME_INIT_SCRIPT } from "@/lib/theme/theme-mode";
-
-// OFF+BRANDスタイルリファレンスの「単一の幾何学サンセリフ書体のみを使う」原則に合わせ、
-// 見出し・本文・ラベルすべてをこの1書体(400/700の2ウェイトのみ)でまかなう。
+// 本文・ラベルはこのゴシック(400/700)。見出し・題名札・ロゴは下の明朝(油彩、DESIGN.md §2)。
+// 本文・ラベル・数値以外の文字はこのゴシック(400/700)。見出し・題名札・ロゴは下の明朝(油彩、DESIGN.md §2)。
 const zenKakuGothicNew = Zen_Kaku_Gothic_New({
   weight: ["400", "700"],
   subsets: ["latin"],
   variable: "--font-display-raw",
+});
+
+// 油彩の見出し・題名札・ロゴの明朝(SKIN_OIL_H22_DESIGN_2026-12-01)。本文は上のゴシックのまま。
+const zenOldMincho = Zen_Old_Mincho({
+  weight: ["400", "700"],
+  subsets: ["latin"],
+  variable: "--font-serif-raw",
 });
 
 export const metadata: Metadata = {
@@ -27,7 +33,7 @@ export default function RootLayout({
 }>) {
   return (
     // data-theme は描画前の初期化スクリプトが付けるため、サーバー出力との属性差はsuppressHydrationWarningで許容する
-    <html lang="ja" className={zenKakuGothicNew.variable} suppressHydrationWarning>
+    <html lang="ja" className={`${zenKakuGothicNew.variable} ${zenOldMincho.variable}`} suppressHydrationWarning>
       <body>
         <Script id="theme-init" strategy="beforeInteractive">
           {THEME_INIT_SCRIPT}

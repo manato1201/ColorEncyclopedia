@@ -69,7 +69,7 @@ export function ColorAtlas({ points }: { points: AtlasPoint[] }) {
     <div className={styles.page}>
       <header className={styles.header}>
         <span className={styles.eyebrow}>ATLAS</span>
-        <h1 className={styles.title}>色彩Atlas</h1>
+        <h1 className={`${styles.title} oil-title`}>色彩Atlas</h1>
         <p className="subtitle">Color Atlas</p>
         <p className={styles.lead}>
           収録した色(<span className="num">{points.length}</span>
