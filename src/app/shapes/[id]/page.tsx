@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { StickyFit } from "@/components/ui/StickyFit";
 import styles from "./page.module.css";
 import { ShapeVisualizer, hasShapeVisualizer } from "@/components/visualizer/ShapeVisualizer";
 import { DetailNav } from "@/components/detail/DetailNav";
@@ -84,7 +85,7 @@ export default async function ShapeDetailPage({ params }: ShapeDetailPageProps) 
         </div>
 
         <div className={d.main}>
-          <section className={styles.visualPane} aria-labelledby="visual-heading">
+          <StickyFit as="section" className={styles.visualPane} aria-labelledby="visual-heading">
             <h2 id="visual-heading" className={`${styles.sectionLabel} oil-plate`}>
               VISUALIZE 作図手順の可視化
             </h2>
@@ -93,7 +94,7 @@ export default async function ShapeDetailPage({ params }: ShapeDetailPageProps) 
             ) : (
               <div className={styles.placeholder}>作図手順の可視化は準備中です。</div>
             )}
-          </section>
+          </StickyFit>
 
         </div>
 

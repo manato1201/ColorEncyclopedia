@@ -13,6 +13,10 @@
   margin-bottom: var(--space-4);
 }
 
+.visualPane[data-tall] {
+  position: static;
+}
+
 .visualPane {
   position: sticky;
   top: var(--space-6);

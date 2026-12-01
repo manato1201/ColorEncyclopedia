@@ -1,7 +1,10 @@
 "use client";
 
+import { useRef } from "react";
+
 import Link from "next/link";
 import styles from "./Compare.module.css";
+import { useFitSticky } from "@/lib/use-fit-sticky";
 import { useCompareSelection, useIdsFromQuery, MAX_COMPARE_SELECTED } from "./useCompareSelection";
 import { AsciiPlant } from "@/components/ui/AsciiPlant";
 import { ActionButton, ActionLink } from "@/components/hud/ActionLink";
@@ -21,6 +24,8 @@ type ShapeCompareViewProps = {
  * 図形は数値属性を持たないため、カテゴリ・概要の並列比較と作図手順の可視化を見比べる構成。
  */
 export function ShapeCompareView({ shapes }: ShapeCompareViewProps) {
+  const listRef = useRef<HTMLDivElement>(null);
+  useFitSticky(listRef);
   const initialIds = useIdsFromQuery();
   const filter = useEntryFilter(shapes, SHAPE_CATEGORY_ORDER);
   const { selected, isSelected, isFull, toggle, remove, clear } = useCompareSelection(shapes, initialIds);
@@ -39,7 +44,7 @@ export function ShapeCompareView({ shapes }: ShapeCompareViewProps) {
       </header>
 
       <div className={styles.explorer}>
-        <div className={styles.listPane}>
+        <div className={styles.listPane} ref={listRef}>
           <EntryList
             filter={filter}
             categoryOrder={SHAPE_CATEGORY_ORDER}

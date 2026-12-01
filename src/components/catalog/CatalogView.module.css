@@ -69,16 +69,15 @@
   align-items: start;
 }
 
-/* 一覧は画面の高さに収め、内部でスクロールする(下まで進んでも主役が画面内に残る) */
+/* 一覧は中でスクロールさせない(下の項目が見切れるため)。画面より背が高いときは追従をやめてページと流す(useFitSticky の data-tall) */
 .listPane {
   position: sticky;
   top: var(--space-6);
   min-width: 0;
-  max-height: calc(100vh - var(--space-12));
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
   padding-right: var(--space-2);
+}
+.listPane[data-tall] {
+  position: static;
 }
 
 .preview {
@@ -89,9 +88,7 @@
   gap: var(--space-8);
   min-width: 0;
   padding: var(--space-8);
-  /* 画面より背が高いときは、主役の中でスクロールする */
-  max-height: calc(100vh - var(--space-12));
-  overflow-y: auto;
+  /* 画面より背が高いときは追従をやめる(中でスクロールさせない。data-tall) */
   background: var(--color-paper);
   border-radius: var(--radius-card);
   /* 方眼紙を思わせる罫線(Featured Work Card) */
@@ -107,6 +104,10 @@
       transparent 1px
     );
   background-size: 28px 28px;
+}
+
+.preview[data-tall] {
+  position: static;
 }
 
 .previewBody {

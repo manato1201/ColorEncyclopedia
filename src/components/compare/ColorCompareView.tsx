@@ -1,7 +1,10 @@
 "use client";
 
+import { useRef } from "react";
+
 import Link from "next/link";
 import styles from "./Compare.module.css";
+import { useFitSticky } from "@/lib/use-fit-sticky";
 import { useCompareSelection, useIdsFromQuery, MAX_COMPARE_SELECTED } from "./useCompareSelection";
 import { ExamLevelBadge } from "@/components/hud/ExamLevelBadge";
 import { ColorSwatch } from "@/components/hud/ColorSwatch";
@@ -37,6 +40,8 @@ const colorSearchFields = (color: ColorMeta): string[] =>
  * カタログの「比較に追加」から ?ids= で渡された色を最初から選択済みにする。
  */
 export function ColorCompareView({ colors }: ColorCompareViewProps) {
+  const listRef = useRef<HTMLDivElement>(null);
+  useFitSticky(listRef);
   const initialIds = useIdsFromQuery();
   const filter = useEntryFilter(colors, COLOR_CATEGORY_ORDER, { extraSearchFields: colorSearchFields });
   const { selected, isSelected, isFull, toggle, remove, clear } = useCompareSelection(colors, initialIds);
@@ -62,7 +67,7 @@ export function ColorCompareView({ colors }: ColorCompareViewProps) {
       </header>
 
       <div className={styles.explorer}>
-        <div className={styles.listPane}>
+        <div className={styles.listPane} ref={listRef}>
           <EntryList
             filter={filter}
             categoryOrder={COLOR_CATEGORY_ORDER}

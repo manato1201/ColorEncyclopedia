@@ -2,6 +2,7 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import styles from "./CatalogView.module.css";
+import { useFitSticky } from "@/lib/use-fit-sticky";
 import { EntryList } from "@/components/explorer/EntryList";
 import { useEntryFilter, type Entry } from "@/components/explorer/useEntryFilter";
 
@@ -62,6 +63,9 @@ export function CatalogView<T extends CatalogItem>({
   const filter = useEntryFilter(items, categoryOrder, { extraSearchFields });
   const [selectedId, setSelectedId] = useState(featuredId);
   const previewRef = useRef<HTMLElement>(null);
+  const listRef = useRef<HTMLElement>(null);
+  useFitSticky(previewRef);
+  useFitSticky(listRef);
 
   const selected = items.find((item) => item.id === selectedId) ?? items[0];
 
@@ -92,7 +96,7 @@ export function CatalogView<T extends CatalogItem>({
       {/* DOM順は「左の一覧 → 中央の主役」(キーボード・読み上げの順序を画面の左→右に揃える)。
           縦積みの画面ではCSSのorderで主役を一覧の上に出す。 */}
       <div className={styles.explorer}>
-        <aside className={styles.listPane}>
+        <aside className={styles.listPane} ref={listRef}>
           <EntryList
             filter={filter}
             categoryOrder={categoryOrder}

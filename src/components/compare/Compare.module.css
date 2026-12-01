@@ -45,16 +45,15 @@
   align-items: start;
 }
 
-/* 一覧は画面の高さに収め、内部でスクロールする(比較結果が長くても、一覧はいつも手元にある) */
+/* 一覧は中でスクロールさせない(下の項目が見切れるため)。画面より背が高いときは追従をやめる(data-tall) */
 .listPane {
   position: sticky;
   top: var(--space-6);
   min-width: 0;
-  max-height: calc(100vh - var(--space-12));
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
   padding-right: var(--space-2);
+}
+.listPane[data-tall] {
+  position: static;
 }
 
 .stagePane {
