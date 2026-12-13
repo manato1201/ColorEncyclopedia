@@ -19,6 +19,7 @@ const NAV_ITEMS: { href: string; label: string }[] = [
   { href: "/compare", label: "比較" },
   { href: "/exam", label: "検定対策" },
   { href: "/basics", label: "はじめに" },
+  { href: "/updates", label: "更新情報" },
 ];
 
 /**
