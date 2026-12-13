@@ -12,6 +12,17 @@ import { COLOR_TERM_NOTES_EXT2 } from "./term-notes-colors-ext2.ts";
 import { COLOR_TERM_NOTES_EXT } from "./term-notes-colors-ext.ts";
 import { COLOR_TERM_NOTES_EXT3 } from "./term-notes-colors-ext3.ts";
 import { SHAPE_TERM_NOTES_EXT3 } from "./term-notes-shapes-ext3.ts";
+import { ZUKAN4_S5_TERM_NOTES } from "./term-notes-zukan4-s5.ts";
+import { ZUKAN4_S4_TERM_NOTES } from "./term-notes-zukan4-s4.ts";
+import { ZUKAN4_S3_TERM_NOTES } from "./term-notes-zukan4-s3.ts";
+import { ZUKAN4_S2_TERM_NOTES } from "./term-notes-zukan4-s2.ts";
+import { ZUKAN4_S1_TERM_NOTES } from "./term-notes-zukan4-s1.ts";
+import { ZUKAN4_C6_TERM_NOTES } from "./term-notes-zukan4-c6.ts";
+import { ZUKAN4_C5_TERM_NOTES } from "./term-notes-zukan4-c5.ts";
+import { ZUKAN4_C4_TERM_NOTES } from "./term-notes-zukan4-c4.ts";
+import { ZUKAN4_C3_TERM_NOTES } from "./term-notes-zukan4-c3.ts";
+import { ZUKAN4_C2_TERM_NOTES } from "./term-notes-zukan4-c2.ts";
+import { ZUKAN4_C1_TERM_NOTES } from "./term-notes-zukan4-c1.ts";
 
 export type TermNote = {
   /** 見るポイント: その用語を見分ける・確かめるときの着眼点。 */
@@ -339,5 +350,5 @@ const BASE_SHAPE_TERM_NOTES: Record<string, TermNote> = {
 };
 
 /** 追加分(src/data/term-notes-*-ext.ts)を結合した、全エントリの定型項目。 */
-export const SHAPE_TERM_NOTES: Record<string, TermNote> = { ...BASE_SHAPE_TERM_NOTES, ...SHAPE_TERM_NOTES_EXT, ...SHAPE_TERM_NOTES_EXT2, ...SHAPE_TERM_NOTES_EXT3 };
-export const COLOR_TERM_NOTES: Record<string, TermNote> = { ...BASE_COLOR_TERM_NOTES, ...COLOR_TERM_NOTES_EXT, ...COLOR_TERM_NOTES_EXT2, ...COLOR_TERM_NOTES_EXT3 };
+export const SHAPE_TERM_NOTES: Record<string, TermNote> = { ...BASE_SHAPE_TERM_NOTES, ...SHAPE_TERM_NOTES_EXT, ...SHAPE_TERM_NOTES_EXT2, ...SHAPE_TERM_NOTES_EXT3, ...ZUKAN4_S1_TERM_NOTES, ...ZUKAN4_S2_TERM_NOTES, ...ZUKAN4_S3_TERM_NOTES, ...ZUKAN4_S4_TERM_NOTES, ...ZUKAN4_S5_TERM_NOTES };
+export const COLOR_TERM_NOTES: Record<string, TermNote> = { ...BASE_COLOR_TERM_NOTES, ...COLOR_TERM_NOTES_EXT, ...COLOR_TERM_NOTES_EXT2, ...COLOR_TERM_NOTES_EXT3, ...ZUKAN4_C1_TERM_NOTES, ...ZUKAN4_C2_TERM_NOTES, ...ZUKAN4_C3_TERM_NOTES, ...ZUKAN4_C4_TERM_NOTES, ...ZUKAN4_C5_TERM_NOTES, ...ZUKAN4_C6_TERM_NOTES };

@@ -1,4 +1,5 @@
 import { kelvinToHex } from "./color-temperature.ts";
+import { COLOR_EFFECT_SCENES_ZUKAN4 } from "./color-effect-scenes-zukan4.ts";
 
 /**
  * 色の見え方(対比・残像・進出と後退・膨張と収縮・面積効果・色温度)を、場面(フレーム)の列で見せるデータ。
@@ -237,4 +238,5 @@ export const COLOR_EFFECT_SCENES: Record<string, EffectScene[]> = {
   ],
 };
 
+Object.assign(COLOR_EFFECT_SCENES, COLOR_EFFECT_SCENES_ZUKAN4);
 COLOR_EFFECT_SCENES["psychological-complementary"] = COLOR_EFFECT_SCENES.afterimage;

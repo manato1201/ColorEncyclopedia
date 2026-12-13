@@ -22,6 +22,7 @@ export const COLOR_CATEGORY_TAXONOMY = [
       "色相差の配色",
     ],
   },
+  { category: "色の仕組み", subcategories: ["色空間", "測色", "光と視覚"] },
   // 色彩検定の範囲として確認していない、映像・撮影の実務の用語(IMPROVEMENT_DESIGN Y2)
   { category: "カラーグレーディング・光の用語", subcategories: ["グレーディング", "光"] },
 ] as const;

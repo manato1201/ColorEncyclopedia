@@ -25,6 +25,7 @@ import { EXAM_QUESTIONS } from "../src/data/exam-questions.ts";
 import { COLOR_TERM_NOTES, SHAPE_TERM_NOTES } from "../src/data/term-notes.ts";
 import { SHAPE_VISUALIZERS } from "../src/lib/shape-visualizers/index.ts";
 import { COLOR_EFFECT_SCENES } from "../src/lib/color-effect-scenes.ts";
+import { COLOR_PATTERN_SCENES } from "../src/lib/color-pattern-scenes.ts";
 import {
   COLOR_CONTRAST_DEMOS,
   COLOR_DEMO_HEX,
@@ -310,6 +311,7 @@ function verifyVisualizers() {
     COLOR_DEMO_HEX,
     COLOR_MIXING_MODES,
     COLOR_EFFECT_SCENES,
+    COLOR_PATTERN_SCENES,
     COLOR_PALETTE_VISUALIZERS,
     COLOR_VISION_IDS,
   };

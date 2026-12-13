@@ -1,5 +1,7 @@
 import styles from "./ColorEntryVisual.module.css";
 import { ColorEffectVisualizer } from "./ColorEffectVisualizer";
+import { ColorPatternVisualizer } from "./ColorPatternVisualizer";
+import { COLOR_PATTERN_SCENES } from "@/lib/color-pattern-scenes";
 import { ColorVisualizer } from "./ColorVisualizer";
 import { ContrastVisualizer } from "./ContrastVisualizer";
 import { MixingVisualizer } from "./MixingVisualizer";
@@ -44,6 +46,9 @@ export function ColorEntryVisual({ id, name, hex, palette }: ColorEntryVisualPro
 
   if (id in COLOR_EFFECT_SCENES) {
     blocks.push({ key: "effect", title: "見え方を確かめる", node: <ColorEffectVisualizer id={id} /> });
+  }
+  if (id in COLOR_PATTERN_SCENES) {
+    blocks.push({ key: "pattern", title: "模様で見え方を確かめる", node: <ColorPatternVisualizer id={id} /> });
   }
   if (id in COLOR_CONTRAST_DEMOS) {
     const demo = COLOR_CONTRAST_DEMOS[id];

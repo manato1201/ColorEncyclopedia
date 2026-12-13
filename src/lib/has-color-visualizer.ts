@@ -1,4 +1,5 @@
 import { COLOR_EFFECT_SCENES } from "./color-effect-scenes";
+import { COLOR_PATTERN_SCENES } from "./color-pattern-scenes";
 import {
   COLOR_CONTRAST_DEMOS,
   COLOR_DEMO_HEX,
@@ -27,6 +28,7 @@ export function hasColorVisualizer(colorId: string): boolean {
     colorId in COLOR_CONTRAST_DEMOS ||
     colorId in COLOR_MIXING_MODES ||
     colorId in COLOR_EFFECT_SCENES ||
+    colorId in COLOR_PATTERN_SCENES ||
     colorId in COLOR_PALETTE_VISUALIZERS ||
     colorId in COLOR_VISION_IDS
   );

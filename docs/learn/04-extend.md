@@ -55,7 +55,7 @@ lab: { l: 59.4, a: 13.1, b: -54.4 }
 
 ## レシピ E: 色の可視化を足す
 
-`src/lib/color-visualizers.ts` の**種類ごとの表**に、id を足す(色相環・混色・見え方の場面・パレット …)。**frontmatter には書かない**。新しい**種類**の可視化なら、表を新設して、`has-color-visualizer.ts` の `in` の連なりに足し、`verify` の検査にも足す。
+`src/lib/color-visualizers.ts` の**種類ごとの表**に、id を足す(色相環・混色・見え方の場面・パレット …)。縞・線・輪郭・注視点といった模様の構造が要る錯視は、タイル型では逆向きの対比になるため、`src/lib/color-pattern-scenes.ts` の**模様型**(SVG描画)に登録する。**frontmatter には書かない**。新しい**種類**の可視化なら、表を新設して、`has-color-visualizer.ts` の `in` の連なりに足し、`verify` の検査にも足す。
 
 ## レシピ F: 間隔反復の設定を変える
 

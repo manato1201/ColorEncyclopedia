@@ -8,6 +8,11 @@ import { PROPORTION_VISUALIZERS } from "./proportion.ts";
 import { SOLID_VISUALIZERS } from "./solids.ts";
 import { SYMMETRY_VISUALIZERS } from "./symmetry.ts";
 import { TILING_VISUALIZERS } from "./tiling.ts";
+import { ZUKAN4_S5_VISUALIZERS } from "./zukan4-s5.ts";
+import { ZUKAN4_S4_VISUALIZERS } from "./zukan4-s4.ts";
+import { ZUKAN4_S3_VISUALIZERS } from "./zukan4-s3.ts";
+import { ZUKAN4_S2_VISUALIZERS } from "./zukan4-s2.ts";
+import { ZUKAN4_S1_VISUALIZERS } from "./zukan4-s1.ts";
 
 export type { ShapeElement, ShapeElementState, ShapeFrame } from "./base.ts";
 
@@ -26,4 +31,9 @@ export const SHAPE_VISUALIZERS: Record<string, () => ShapeFrame[]> = {
   ...SOLID_VISUALIZERS,
   ...EXTRA_VISUALIZERS,
   ...EXTRA2_VISUALIZERS,
+  ...ZUKAN4_S5_VISUALIZERS,
+  ...ZUKAN4_S4_VISUALIZERS,
+  ...ZUKAN4_S3_VISUALIZERS,
+  ...ZUKAN4_S2_VISUALIZERS,
+  ...ZUKAN4_S1_VISUALIZERS,
 };
