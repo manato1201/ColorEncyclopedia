@@ -17,6 +17,7 @@ const NAV_ITEMS: { href: string; label: string }[] = [
   { href: "/shapes", label: "図形図鑑" },
   { href: "/atlas", label: "Atlas" },
   { href: "/compare", label: "比較" },
+  { href: "/mixing", label: "混色ゲーム" },
   { href: "/exam", label: "検定対策" },
   { href: "/basics", label: "はじめに" },
   { href: "/updates", label: "更新情報" },

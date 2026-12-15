@@ -14,6 +14,7 @@
 // 9. 全エントリに定型項目(src/data/term-notes.ts: 見るポイント/混同しやすい点/使うときの注意)があること
 // 11. 可視化(図形の作図ジェネレータ・色の可視化レジストリ)が、実在するエントリだけを指し、全フレームの座標が有限・描画範囲内であること
 // 10. beyondExam(実務の用語)は examLevel を持たず、palette は #RRGGBB の見本であること
+// 12. 混色ゲームのお題(src/data/mixing-targets.ts)が、実在する色を指し、お手本の配合を今の絵具で混ぜ直した値と一致すること
 
 import fs from "node:fs";
 import path from "node:path";
@@ -54,6 +55,8 @@ import {
 import { colorPosition, hsvSolidMesh, labGamutCloud, rgbCubeMesh } from "../src/lib/geometry3d/color-solids.ts";
 import { dualHull, HULL_SOLIDS, rotationAxes, rotationGroupOrder, solidHull, spaceFillingCenters } from "../src/lib/geometry3d/hull.ts";
 import { allFinite, maxAbs } from "../src/lib/geometry3d/mesh-data.ts";
+import { MIXING_TARGETS } from "../src/data/mixing-targets.ts";
+import { MAX_DROPS, PAINTS, hexDeltaE2000, mixDropsHex } from "../src/lib/paint-mix.ts";
 
 /** frontmatterのhsvは整数丸め(±1)、labは小数1桁丸めなので、再計算値との許容差を持たせる。 */
 const HSV_TOLERANCE = 1;
@@ -423,12 +426,55 @@ function verifyGeometry3d() {
   console.log(`3d: 図形 ${Object.keys(SHAPE_3D).length}/${shapeIds.size}件、色 ${colors3d}/${colorIds.size}件が立体(3D)表示に対応`);
 }
 
+/**
+ * 混色ゲームのお題。お題の一覧は scripts/build-mixing-targets.mjs が作る生成物なので、
+ * 絵具の色や強さを変えたのに作り直していない、というずれをここで見つける。
+ */
+function verifyMixing() {
+  const PLAYABLE_DE = 3;
+  const paintIds = new Set();
+  for (const p of PAINTS) {
+    if (!HEX_PATTERN.test(p.hex)) fail(`mixing:paint:${p.id}`, `hex "${p.hex}" が #RRGGBB 形式でない`);
+    if (paintIds.has(p.id)) fail(`mixing:paint:${p.id}`, "絵具の id が重複している");
+    paintIds.add(p.id);
+  }
+  const seen = new Set();
+  for (const t of MIXING_TARGETS) {
+    const label = `mixing:${t.id}`;
+    if (seen.has(t.id)) fail(label, "お題が重複している");
+    seen.add(t.id);
+    const file = path.join(process.cwd(), "content", "colors", `${t.id}.md`);
+    if (!fs.existsSync(file)) {
+      fail(label, "対応する content/colors のエントリが存在しない");
+      continue;
+    }
+    const hex = matter(fs.readFileSync(file, "utf8")).data.colorValue?.hex;
+    if (!hex) {
+      fail(label, "colorValue.hex がない(お題にできるのは色の値を持つ色だけ)");
+      continue;
+    }
+    const total = t.recipe.reduce((a, b) => a + b, 0);
+    if (t.recipe.length !== PAINTS.length || t.recipe.some((n) => !Number.isInteger(n) || n < 0)) {
+      fail(label, `recipe は絵具 ${PAINTS.length} 色分の 0 以上の整数でなければならない`);
+      continue;
+    }
+    if (total < 1 || total > MAX_DROPS) fail(label, `recipe の合計が 1〜${MAX_DROPS} 滴の範囲にない(${total}滴)`);
+    const mixed = mixDropsHex(t.recipe);
+    const de = mixed ? hexDeltaE2000(mixed, hex) : Infinity;
+    if (Math.abs(de - t.de) > 0.01) fail(label, `お手本の ΔE00 が保存値 ${t.de} と合わない(今の絵具で ${de.toFixed(2)})。npm run mixing-targets で作り直す`);
+    if (de > PLAYABLE_DE) fail(label, `お手本でも ΔE00 が ${PLAYABLE_DE} を超える(${de.toFixed(2)})`);
+  }
+  if (MIXING_TARGETS.length < 30) fail("mixing", `お題が少なすぎる(${MIXING_TARGETS.length}件)`);
+  console.log(`mixing: 絵具 ${PAINTS.length}色、お題 ${MIXING_TARGETS.length}件を検証`);
+}
+
 verifyColors();
 verifyShapes();
 verifyExamQuestions();
 verifyTermNotes();
 verifyVisualizers();
 verifyGeometry3d();
+verifyMixing();
 
 if (errors > 0) {
   console.error(`${errors}件のfrontmatter検証エラー`);

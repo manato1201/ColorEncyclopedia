@@ -1,0 +1,104 @@
+.page {
+  padding: var(--space-8);
+  max-width: 56rem;
+  margin: 0 auto;
+}
+
+.backLink {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-caption);
+  color: var(--color-ink-muted);
+  margin-bottom: var(--space-8);
+}
+
+.backLink:hover {
+  color: var(--accent-current);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.header {
+  margin-bottom: var(--space-12);
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-weight: var(--weight-bold);
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-caption);
+  color: var(--color-ink-muted);
+  margin-bottom: var(--space-4);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: var(--weight-regular);
+  font-size: clamp(1.75rem, 4vw, var(--text-heading));
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  margin-bottom: var(--space-4);
+}
+
+.lead {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  color: var(--color-ink-muted);
+  line-height: var(--leading-body);
+}
+
+.howto {
+  list-style: none;
+  counter-reset: step;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-8);
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  line-height: 1.7;
+}
+
+.howto li {
+  counter-increment: step;
+  padding-left: 2em;
+  position: relative;
+}
+
+.howto li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  width: 1.4em;
+  height: 1.4em;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-num, var(--font-body));
+  font-size: var(--text-caption);
+  line-height: 1;
+}
+
+.foot {
+  margin-top: var(--space-12);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-line);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  line-height: 1.8;
+  letter-spacing: var(--tracking-caption);
+  color: var(--color-ink-muted);
+}
+
+.foot a {
+  color: var(--accent-current);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
