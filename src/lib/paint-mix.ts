@@ -107,6 +107,45 @@ export function mixDrops(drops: Drops): Rgb | null {
   return { r, g, b };
 }
 
+const PAINT_COUNT = PAINTS.length;
+/** 絵具ごとの 散乱の強さ × K/S(3チャンネル)。皿の描画のように、大量の混色を速く計算するための表。 */
+const WEIGHTED_KS = new Float64Array(PAINT_COUNT * 3);
+for (let i = 0; i < PAINT_COUNT; i++) {
+  for (let c = 0; c < 3; c++) WEIGHTED_KS[i * 3 + c] = PAINT_KS[i].ks[c] * PAINT_KS[i].s;
+}
+
+/**
+ * mixDrops と同じ混色を、配列の一部(amounts[offset .. offset+絵具数-1])から out[0..2](sRGB、0〜255の小数)へ書く。
+ * 戻り値は絵具の量の合計(0 なら何も混ざっておらず、out は変えない)。皿の1マスずつの色に使う。
+ */
+export function mixAmountsInto(amounts: ArrayLike<number>, offset: number, out: Float32Array | number[]): number {
+  let weight = 0;
+  let total = 0;
+  let r = 0;
+  let g = 0;
+  let b = 0;
+  for (let i = 0; i < PAINT_COUNT; i++) {
+    const n = amounts[offset + i];
+    if (n <= 0) continue;
+    total += n;
+    const w = n * PAINT_KS[i].s;
+    weight += w;
+    r += n * WEIGHTED_KS[i * 3];
+    g += n * WEIGHTED_KS[i * 3 + 1];
+    b += n * WEIGHTED_KS[i * 3 + 2];
+  }
+  if (weight === 0) return 0;
+  out[0] = linearToSrgb255(reflectanceOfKs(r / weight));
+  out[1] = linearToSrgb255(reflectanceOfKs(g / weight));
+  out[2] = linearToSrgb255(reflectanceOfKs(b / weight));
+  return total;
+}
+
+function linearToSrgb255(l: number): number {
+  const c = l <= 0.0031308 ? l * 12.92 : 1.055 * l ** (1 / 2.4) - 0.055;
+  return Math.min(1, Math.max(0, c)) * 255;
+}
+
 export function mixDropsHex(drops: Drops): string | null {
   const rgb = mixDrops(drops);
   return rgb ? rgbToHex(rgb) : null;

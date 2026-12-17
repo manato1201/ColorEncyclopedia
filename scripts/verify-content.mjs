@@ -14,6 +14,7 @@
 // 9. 全エントリに定型項目(src/data/term-notes.ts: 見るポイント/混同しやすい点/使うときの注意)があること
 // 11. 可視化(図形の作図ジェネレータ・色の可視化レジストリ)が、実在するエントリだけを指し、全フレームの座標が有限・描画範囲内であること
 // 10. beyondExam(実務の用語)は examLevel を持たず、palette は #RRGGBB の見本であること
+// 12b. 混色ゲームの皿(src/lib/paint-dish.ts)の保存則・混ざり方と、ランダムなお題(src/lib/mixing-round.ts)が、ぴったり作れること
 // 12. 混色ゲームのお題(src/data/mixing-targets.ts)が、実在する色を指し、お手本の配合を今の絵具で混ぜ直した値と一致すること
 
 import fs from "node:fs";
@@ -57,6 +58,8 @@ import { dualHull, HULL_SOLIDS, rotationAxes, rotationGroupOrder, solidHull, spa
 import { allFinite, maxAbs } from "../src/lib/geometry3d/mesh-data.ts";
 import { MIXING_TARGETS } from "../src/data/mixing-targets.ts";
 import { MAX_DROPS, PAINTS, hexDeltaE2000, mixDropsHex } from "../src/lib/paint-mix.ts";
+import { Dish, NP } from "../src/lib/paint-dish.ts";
+import { makeRandomRecipe, scoreRound, seededRandom } from "../src/lib/mixing-round.ts";
 
 /** frontmatterのhsvは整数丸め(±1)、labは小数1桁丸めなので、再計算値との許容差を持たせる。 */
 const HSV_TOLERANCE = 1;
@@ -427,6 +430,72 @@ function verifyGeometry3d() {
 }
 
 /**
+ * 混色ゲームの皿とランダムなお題。見た目ではなく、決まりごと(保存則・混ざり・ぴったり作れること)を確かめる。
+ *  - 絵具を足してナイフで何度もなぞっても、絵具ごとの量の合計が変わらない
+ *  - 十分に混ぜる(relax)と、どのマスも配合どおりの割合になり、皿全体の平均が mixDrops の色と合う
+ *  - 半分すてるで、滴数と量がちょうど半分になる
+ *  - ランダムなお題は、お手本の配合で作ると必ず 100% になり、1滴ずれると 100% にならない
+ */
+function verifyMixingDish() {
+  const dish = new Dish();
+  const recipe = [2, 0, 1, 0, 0, 3, 0, 2, 0];
+  recipe.forEach((n, p) => {
+    for (let i = 0; i < n; i++) dish.addDrop(p);
+  });
+  dish.settleGrowing();
+  const before = Array.from({ length: NP }, (_, p) => dish.mass[p]);
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+  let x = 80;
+  let y = 60;
+  for (let i = 0; i < 400; i++) {
+    const nx = Math.min(150, Math.max(10, x + (rnd() - 0.5) * 30));
+    const ny = Math.min(110, Math.max(10, y + (rnd() - 0.5) * 24));
+    dish.stir(x, y, nx, ny);
+    x = nx;
+    y = ny;
+  }
+  const sums = new Float64Array(NP);
+  for (let i = 0; i < dish.a.length; i++) sums[i % NP] += dish.a[i];
+  for (let p = 0; p < NP; p++) {
+    if (Math.abs(sums[p] - before[p]) > 1e-3 * Math.max(1, before[p])) fail("mixing:dish", `なぞったあと、${PAINTS[p].id} の量が ${before[p].toFixed(3)} → ${sums[p].toFixed(3)} に変わった`);
+  }
+  for (let i = 0; i < 40; i++) dish.relax(0.2);
+  const u = dish.uniformity();
+  if (u < 0.99) fail("mixing:dish", `十分に混ぜても混ざり具合が ${u.toFixed(3)} (0.99 以上のはず)`);
+  const expected = mixDropsHex(recipe);
+  if (!expected) fail("mixing:dish", "お手本の配合の色が出ない");
+  const total = recipe.reduce((s, n) => s + n, 0);
+  if (Math.abs(dish.totalCount - total) > 1e-9) fail("mixing:dish", `滴数が ${dish.totalCount} (${total} のはず)`);
+  dish.halve();
+  if (Math.abs(dish.totalCount - total / 2) > 1e-9) fail("mixing:dish", `半分すてたあとの滴数が ${dish.totalCount} (${total / 2} のはず)`);
+  const after = new Float64Array(NP);
+  for (let i = 0; i < dish.a.length; i++) after[i % NP] += dish.a[i];
+  for (let p = 0; p < NP; p++) {
+    if (Math.abs(after[p] - dish.mass[p]) > 1e-3 * Math.max(1, dish.mass[p])) fail("mixing:dish", `半分すてたあと、${PAINTS[p].id} の量が目標とずれた`);
+    if (Math.abs(dish.mass[p] - before[p] / 2) > 0.05 * Math.max(1, before[p])) fail("mixing:dish", `半分すてたあと、${PAINTS[p].id} の量が半分になっていない`);
+  }
+
+  const rand = seededRandom(20261217);
+  const recent = [];
+  for (let i = 0; i < 60; i++) {
+    const { hex, recipe: rec } = makeRandomRecipe(rand, recent, "all");
+    const total2 = rec.reduce((s, n) => s + n, 0);
+    if (total2 < 3 || total2 > MAX_DROPS) fail(`mixing:random:${i}`, `配合の滴数 ${total2} が範囲外`);
+    const mine = mixDropsHex(rec);
+    if (mine !== hex) fail(`mixing:random:${i}`, `お手本の配合を混ぜ直すと ${mine} (お題は ${hex})`);
+    if (!scoreRound(mine, hex).exact || scoreRound(mine, hex).pct !== 100) fail(`mixing:random:${i}`, "お手本の配合で 100% にならない");
+    const off = rec.slice();
+    const k = off.findIndex((n) => n > 0);
+    off[k] += 1;
+    const offHex = mixDropsHex(off);
+    if (offHex && scoreRound(offHex, hex).pct >= 100) fail(`mixing:random:${i}`, "配合がずれても 100% になっている");
+    recent.unshift(hex);
+  }
+  console.log("mixing: 皿の保存則・混ざり・半分すて、ランダムなお題 60件を検証");
+}
+
+/**
  * 混色ゲームのお題。お題の一覧は scripts/build-mixing-targets.mjs が作る生成物なので、
  * 絵具の色や強さを変えたのに作り直していない、というずれをここで見つける。
  */
@@ -475,6 +544,7 @@ verifyTermNotes();
 verifyVisualizers();
 verifyGeometry3d();
 verifyMixing();
+verifyMixingDish();
 
 if (errors > 0) {
   console.error(`${errors}件のfrontmatter検証エラー`);

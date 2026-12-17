@@ -22,7 +22,7 @@ export default function MixingPage() {
   const targets: MixingTargetView[] = MIXING_TARGETS.flatMap((t) => {
     const found = byId.get(t.id);
     return found
-      ? [{ id: t.id, name: found.meta.name, nameEn: found.meta.nameEn, hex: found.hex, recipe: t.recipe }]
+      ? [{ id: t.id, name: found.meta.name, hex: found.hex, recipe: t.recipe }]
       : [];
   });
 
@@ -35,16 +35,19 @@ export default function MixingPage() {
         <p className={styles.eyebrow}>MIXING 混色ゲーム</p>
         <h1 className={`${styles.title} oil-title`}>お題の色を、絵具で作る</h1>
         <p className={styles.lead}>
-          色図鑑の色がお題として出ます。絵具を1滴ずつ足して同じ色を作り、「完成」で一致度を見ましょう。
+          お題の色を見て、皿に絵具を落とし、ナイフでぐるぐる混ぜて同じ色を作ります。お題は、色図鑑の色か、ランダムに作った色です。
         </p>
       </header>
 
       <ol className={styles.howto}>
-        <li>左の「お題」の色を見ます。</li>
+        <li>「この色を作ろう」のお題の色を見ます。</li>
         <li>
-          {PAINTS.length}色の絵具を押して、1滴ずつ足します(合計{MAX_DROPS}滴まで)。足すたびに「いまの色」が変わります。
+          {PAINTS.length}色の絵具を押して、皿に1滴ずつ落とします(皿には{MAX_DROPS}滴まで)。皿をなぞるとナイフで混ざり、色が変わっていきます。
         </li>
-        <li>お題に近づいたと思ったら「完成」。作った色との色差から、一致度(%)が出ます。</li>
+        <li>
+          「½ 半分すてる」で量を減らして、また足せます。「ヒント」で使う絵具が分かり、「自動で混ぜる」でぐるぐる混ぜてくれます。
+        </li>
+        <li>お題に近づいたら「完成」。作った色との色差から、一致度(%)が出ます。100%になるのは、画面の色(HEX)が完全に同じときだけです。</li>
       </ol>
 
       <MixingGame targets={targets} named={named} />
@@ -57,7 +60,7 @@ export default function MixingPage() {
           <Link href="/colors/delta-e">色差ΔE</Link>
           (このゲームでは、色相や彩度による見え方の違いを加味した ΔE00 を使います)を見てください。
         </p>
-        <p>画面の色は、ディスプレイや設定によって見え方が変わります。お題に出る色は、この計算の絵具で ΔE00 が 3 以内まで近づけられるものだけです。</p>
+        <p>画面の色は、ディスプレイや設定によって見え方が変わります。「図鑑の色」のお題は、この計算の絵具で ΔE00 が 3 以内まで近づけられる色だけ、「ランダム」のお題は、絵具の配合から作るので必ずぴったり作れます。</p>
       </footer>
     </div>
   );

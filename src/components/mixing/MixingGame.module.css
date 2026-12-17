@@ -16,86 +16,185 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ---- お題といまの色。周囲は中立灰(docs/ui-rules.md「色見本」) ---- */
+.label {
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-caption);
+}
 
-.compare {
+/* ---- 上の帯: お題の種類・色みの絞り込み・音 ---- */
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+}
+
+.modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-line);
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-caption);
+  border-radius: var(--radius-interactive, 0);
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--accent-current);
+}
+
+.chip:focus-visible,
+.soundBtn:focus-visible,
+.hexBtn:focus-visible,
+.bookDel:focus-visible,
+.hue select:focus-visible {
+  outline: 2px solid var(--accent-current);
+  outline-offset: 2px;
+}
+
+/* 選んでいる状態は、色に頼らず太い下線でも示す */
+.chipOn {
+  border-color: var(--color-ink);
+  font-weight: var(--weight-bold);
+  box-shadow: inset 0 -2px 0 var(--color-ink);
+}
+
+.hue {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-caption);
+  color: var(--color-ink-muted);
+}
+
+.hue select {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-line);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+}
+
+.soundBtn {
+  margin-left: auto;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-line);
+  background: transparent;
+  color: var(--color-ink-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-caption);
+  cursor: pointer;
+}
+
+.soundBtn[aria-pressed="true"] {
+  color: var(--color-ink);
+}
+
+/* ---- お題。周囲は中立灰(docs/ui-rules.md「色見本」) ---- */
+
+.target {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr);
   gap: var(--space-4);
+  align-items: stretch;
   padding: var(--space-4);
   background: var(--swatch-stage);
   border: 1px solid var(--color-line);
 }
 
-.chip {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  min-width: 0;
+.targetSwatch {
+  min-height: 6.5rem;
+  border: 1px solid rgba(0, 0, 0, 0.12);
 }
 
-.chipColor {
-  height: clamp(8rem, 26vw, 13rem);
+.targetText {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: center;
-  font-family: var(--font-body);
-  font-size: var(--text-caption);
-  letter-spacing: var(--tracking-caption);
-}
-
-.chipEmpty {
-  border: 2px dashed var(--swatch-ink);
-  color: var(--swatch-ink);
-}
-
-.settle {
-  animation: settle 0.35s ease-out;
-}
-
-@keyframes settle {
-  from {
-    transform: scale(0.97);
-    filter: saturate(1.25) brightness(1.06);
-  }
-  to {
-    transform: scale(1);
-    filter: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .settle {
-    animation: none;
-  }
-}
-
-.chipCaption {
-  display: flex;
-  flex-direction: column;
+  align-items: flex-start;
   gap: 2px;
+  min-width: 0;
   color: var(--swatch-ink);
   font-family: var(--font-body);
 }
 
-.chipLabel {
-  font-size: var(--text-caption);
+.targetName {
+  font-size: var(--text-body);
   font-weight: var(--weight-bold);
-  letter-spacing: var(--tracking-caption);
-}
-
-.chipName {
-  font-size: var(--text-body-sm);
-  font-weight: var(--weight-bold);
-  line-height: var(--leading-body-sm);
+  line-height: 1.35;
   overflow-wrap: anywhere;
 }
 
-.chipHex {
+.meta {
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-caption);
+}
+
+/* HEX は、押すとコピーできるボタン */
+.hexBtn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
   font-family: var(--font-num, var(--font-body));
   font-size: var(--text-caption);
   letter-spacing: var(--tracking-caption);
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+  cursor: copy;
+}
+
+.link {
+  color: var(--accent-current);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ---- 皿 ---- */
+
+.dishWrap {
+  position: relative;
+  background: var(--swatch-stage);
+  border: 1px solid var(--color-line);
+}
+
+.dish {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  touch-action: none; /* ドラッグで混ぜるので、スクロールにしない */
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.dishHint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--space-2);
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-caption);
+  color: var(--swatch-ink);
+  pointer-events: none;
 }
 
 /* ---- 絵具 ---- */
@@ -162,13 +261,13 @@
 }
 
 .paint:active:not(:disabled) .paintBlob {
-  transform: scale(0.96);
+  transform: scale(0.94);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .paintBlob {
-    transition: none;
-  }
+/* ヒントで「使う」と分かった絵具は、二重の輪で示す(色ではなく形で伝える) */
+.paintHint .paintBlob {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
 }
 
 .paintCount {
@@ -187,22 +286,72 @@
 }
 
 .paintName {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1);
   font-size: var(--text-caption);
   font-weight: var(--weight-bold);
   letter-spacing: var(--tracking-caption);
 }
 
-.status {
+.paintKey {
+  font-family: var(--font-num, var(--font-body));
+  font-weight: normal;
+  color: var(--color-ink-muted);
+}
+
+/* ---- 滴数と混ざり具合 ---- */
+
+.gauges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
   font-family: var(--font-body);
   font-size: var(--text-caption);
   letter-spacing: var(--tracking-caption);
   color: var(--color-ink-muted);
 }
 
+.mixGauge {
+  flex: 1 1 8rem;
+  max-width: 16rem;
+  height: 0.5rem;
+  background: var(--color-line);
+  overflow: hidden;
+}
+
+.mixFill {
+  display: block;
+  height: 100%;
+  background: var(--color-ink-muted);
+  transition: width 0.15s linear;
+}
+
+.mixText {
+  min-width: 7rem;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
+}
+
+.note {
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  line-height: 1.7;
+  color: var(--color-ink-muted);
+}
+
+.toast {
+  min-height: 1.5em;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-caption);
+  color: var(--color-ink-muted);
 }
 
 /* ---- 結果 ---- */
@@ -216,11 +365,49 @@
   background: var(--color-paper);
 }
 
+.duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--swatch-stage);
+}
+
+.duoItem {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.duoColor {
+  height: clamp(6rem, 22vw, 11rem);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.duoItem figcaption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  color: var(--swatch-ink);
+  font-family: var(--font-body);
+}
+
+.duoName {
+  font-size: var(--text-body-sm);
+  font-weight: var(--weight-bold);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
 .resultHead {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
   gap: var(--space-4);
+  margin: 0;
 }
 
 .resultScore {
@@ -234,6 +421,21 @@
 
 .resultUnit {
   font-size: var(--text-body);
+}
+
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.starOn {
+  color: var(--color-ink);
+}
+
+.starOff {
+  color: var(--color-line);
 }
 
 .resultLabel {
@@ -262,21 +464,9 @@
 }
 
 .facts dd {
+  margin: 0;
   font-size: var(--text-body-sm);
   font-weight: var(--weight-bold);
-}
-
-.note {
-  font-family: var(--font-body);
-  font-size: var(--text-body-sm);
-  line-height: 1.7;
-  color: var(--color-ink-muted);
-}
-
-.link {
-  color: var(--accent-current);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
 }
 
 .recipe {
@@ -302,47 +492,76 @@
   border-top: 1px solid var(--color-line);
 }
 
+.bookHead {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
 .bookTitle {
+  margin: 0;
   font-family: var(--font-body);
   font-weight: var(--weight-bold);
   font-size: var(--text-body-sm);
   letter-spacing: var(--tracking-body-sm);
 }
 
+.bookMeta {
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-caption);
+  color: var(--color-ink-muted);
+}
+
 .bookList {
   list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
   gap: var(--space-3);
 }
 
-.bookLink {
+.bookItem {
   display: grid;
-  grid-template-columns: auto 1fr;
-  grid-template-areas:
-    "swatch name"
-    "swatch score";
-  column-gap: var(--space-3);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-3);
   align-items: center;
-  padding: var(--space-2);
+  padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-line);
-  color: var(--color-ink);
   font-family: var(--font-body);
+  color: var(--color-ink);
 }
 
-.bookLink:hover {
-  border-color: var(--accent-current);
+/* 作った色(大)と、お題(小)を、灰色の台の上に並べる */
+.bookPair {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  padding: var(--space-1);
+  background: var(--swatch-stage);
 }
 
 .bookSwatch {
-  grid-area: swatch;
   width: 2.25rem;
   height: 2.25rem;
-  border: 3px solid var(--swatch-stage);
+}
+
+.bookSwatchSmall {
+  width: 1rem;
+  height: 1rem;
+}
+
+.bookText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  min-width: 0;
 }
 
 .bookName {
-  grid-area: name;
   font-size: var(--text-caption);
   font-weight: var(--weight-bold);
   line-height: 1.3;
@@ -350,14 +569,60 @@
 }
 
 .bookScore {
-  grid-area: score;
   font-size: var(--text-caption);
   color: var(--color-ink-muted);
+  overflow-wrap: anywhere;
+}
+
+.bookDel {
+  padding: var(--space-1);
+  border: 0;
+  background: transparent;
+  color: var(--color-ink-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  cursor: pointer;
+}
+
+.bookDel:hover {
+  color: var(--color-ink);
+  text-decoration: underline;
+}
+
+.bookFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
 }
 
 @media (max-width: 30rem) {
-  .compare {
+  .target {
+    grid-template-columns: 1fr;
+    padding: var(--space-3);
+  }
+
+  .targetSwatch {
+    min-height: 4.5rem;
+  }
+
+  .duo {
     padding: var(--space-3);
     gap: var(--space-3);
+  }
+
+  .result {
+    padding: var(--space-4);
+  }
+
+  .soundBtn {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paintBlob,
+  .mixFill {
+    transition: none;
   }
 }
