@@ -138,7 +138,7 @@ export const colorSpaceScene: SceneBuilder<ColorSpaceParams> = (ctx, params) => 
 };
 
 /**
- * 色彩Atlasの3D版: 全収録色を点にして色立体の中に置く。点をクリックすると選べる
+ * 色彩アトラスの3D版: 全収録色を点にして色立体の中に置く。点をクリックすると選べる
  * (ドラッグで回したときは選ばない)。選択中の点は大きく、名前を出す。
  */
 export const atlasScene: SceneBuilder<AtlasParams> = (ctx, params) => {

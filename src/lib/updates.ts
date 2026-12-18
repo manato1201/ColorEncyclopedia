@@ -11,6 +11,13 @@ export type UpdateItem = {
  */
 export const UPDATES: UpdateItem[] = [
   {
+    id: "2026-12-18-atlas-name",
+    date: "2026-12-18",
+    title: "「Atlas」の表記を「色彩アトラス」にそろえた",
+    description:
+      "ヘッダー・ホーム・ページの題・ブラウザのタブ・READMEで、「Atlas」「色彩Atlas」「色彩 Atlas」とばらばらだった呼び方を「色彩アトラス」に統一した。アドレス(/atlas)は変えていない。",
+  },
+  {
     id: "2026-12-18-mark-icons",
     date: "2026-12-18",
     title: "サイトのマークを色相環にし、線アイコンと動きを足した",

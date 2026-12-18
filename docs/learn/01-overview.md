@@ -6,7 +6,7 @@
 %%{init: {"theme":"base","fontFamily":"Noto Sans JP, Hiragino Sans, Meiryo, sans-serif","themeVariables":{"fontFamily":"Noto Sans JP, Hiragino Sans, Meiryo, sans-serif","primaryColor":"#ffffff","primaryBorderColor":"#d0d5dd","primaryTextColor":"#101828","lineColor":"#667085","clusterBkg":"#f2f4f7","clusterBorder":"#d0d5dd","edgeLabelBackground":"#ffffff"},"flowchart":{"wrappingWidth":480,"nodeSpacing":40,"rankSpacing":56,"padding":14},"sequence":{"mirrorActors":false,"wrap":false,"width":150,"actorMargin":30,"messageMargin":34}}}%%
 flowchart LR
     M["content/*.md<br/>(frontmatter + 本文)"] --> L["createContentLoader<br/>(gray-matter・marked)"]
-    L -->|"一覧のメタ"| C["カタログ・比較・Atlas"]
+    L -->|"一覧のメタ"| C["カタログ・比較・色彩アトラス"]
     L -->|"本文 HTML"| D["詳細ページ"]
     H["HEX(正本)"] --> V["color-math.ts<br/>HSV・Lab・コントラスト比"]
     V --> C

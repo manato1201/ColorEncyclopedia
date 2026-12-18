@@ -45,7 +45,7 @@ function unrolledPosition({ h, v }: Hsv) {
 }
 
 /**
- * 色彩Atlas。全収録色を、同じ数値(HSV・Lab)から3つの見方で並べる。
+ * 色彩アトラス。全収録色を、同じ数値(HSV・Lab)から3つの見方で並べる。
  * 「色相×彩度(円)」「色相×明度(展開)」の2Dと、色立体の中に置く「立体(3D)」(three.js。選んだときに初めて読み込む)。
  * 点を選ぶと下に同じ数値が並ぶ。2Dを本体にし、3Dは同じ点を立体で見る補助にしている。
  * 点の周りは中立灰のステージにして、テーマ色で見え方が変わらないようにしている。
@@ -68,8 +68,8 @@ export function ColorAtlas({ points }: { points: AtlasPoint[] }) {
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <span className={styles.eyebrow}>ATLAS</span>
-        <h1 className={`${styles.title} oil-title`}>色彩Atlas</h1>
+        <span className={styles.eyebrow}>COLOR ATLAS</span>
+        <h1 className={`${styles.title} oil-title`}>色彩アトラス</h1>
         <p className="subtitle">Color Atlas</p>
         <p className={styles.lead}>
           収録した色(<span className="num">{points.length}</span>

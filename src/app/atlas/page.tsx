@@ -2,7 +2,7 @@ import { ColorAtlas } from "@/components/atlas/ColorAtlas";
 import { deriveColorValues } from "@/lib/color-values";
 import { colorLoader } from "@/lib/content/colors";
 
-export const metadata = { title: "色彩Atlas | 色彩図鑑" };
+export const metadata = { title: "色彩アトラス | 色彩図鑑" };
 
 export default function AtlasPage() {
   // 数値(HSV・Lab)を持つ色だけを点にする。概念エントリ(配色理論など)は座標がないので載せない
