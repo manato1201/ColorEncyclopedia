@@ -1,0 +1,17 @@
+.mark {
+  flex: none;
+}
+
+.ring {
+  transform-origin: 16px 16px;
+  animation: ring-turn 1.2s ease 0.2s both;
+}
+
+@keyframes ring-turn {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

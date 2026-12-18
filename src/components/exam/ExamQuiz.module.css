@@ -67,6 +67,17 @@
 .correct {
   border-color: var(--color-accent-green);
   color: var(--color-accent-green);
+  /* 正解の札が、少し大きく出て締まる(1 回だけ。動きを減らす設定では止まる) */
+  animation: correct-tighten 0.55s ease forwards;
+}
+
+@keyframes correct-tighten {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1);
+  }
 }
 
 .incorrect {

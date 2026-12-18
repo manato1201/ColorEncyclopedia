@@ -42,6 +42,7 @@ export default function HomePage() {
           { href: "/shapes", label: "図形図鑑", labelEn: "Shape Encyclopedia", count: shapes.length, unit: "項目" },
           { href: "/atlas", label: "色彩Atlas", labelEn: "Color Atlas", count: colors.filter((c) => c.colorValue).length, unit: "色" },
           { href: "/compare", label: "比較", labelEn: "Compare" },
+          { href: "/mixing", label: "混色ゲーム", labelEn: "Color Mixing" },
           { href: "/exam", label: "検定対策", labelEn: "Exam", count: EXAM_QUESTIONS.length, unit: "問" },
         ]}
       />

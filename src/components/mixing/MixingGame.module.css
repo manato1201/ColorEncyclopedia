@@ -411,6 +411,7 @@
 }
 
 .resultScore {
+  animation: score-stamp 0.5s ease both;
   display: inline-flex;
   align-items: baseline;
   gap: var(--space-1);
@@ -421,6 +422,18 @@
 
 .resultUnit {
   font-size: var(--text-body);
+}
+
+/* 一致度の数字が、判子のように押される(1 回だけ) */
+@keyframes score-stamp {
+  from {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 .stars {

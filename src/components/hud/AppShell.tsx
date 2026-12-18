@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { IconArrowRight } from "@/components/icons/Icons";
+import { BrandMark } from "./BrandMark";
 import { ReviewCountBadge } from "./ReviewCountBadge";
 import { ThemeColorPicker } from "@/components/theme/ThemeColorPicker";
 import { ThemeModeToggle } from "@/components/theme/ThemeModeToggle";
@@ -32,6 +33,7 @@ export function AppShell({ children }: AppShellProps) {
     <div className={styles.frame}>
       <header className={styles.header}>
         <Link href="/" className={styles.brand}>
+          <BrandMark />
           COLOR ENCYCLOPEDIA
         </Link>
         <nav className={styles.nav} aria-label="メインナビゲーション">

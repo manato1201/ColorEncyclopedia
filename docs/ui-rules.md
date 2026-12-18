@@ -33,7 +33,7 @@
 
 ## アイコン
 
-- `src/components/icons/Icons.tsx` に集約。24pxグリッド、線幅1.5、`currentColor`、装飾なので `aria-hidden`。
+- `src/components/icons/Icons.tsx` に集約。24pxグリッド、線幅1.75、`currentColor`、装飾なので `aria-hidden`。
 - 意味はラベルが持つ。アイコンだけのボタンは `aria-label` を付ける。
 
 ## 画面の型(カタログ・比較・Atlas)

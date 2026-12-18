@@ -116,6 +116,13 @@
   background: var(--color-stone);
 }
 
+.exploreIcon {
+  display: inline-flex;
+  flex: none;
+  font-size: 1.25rem;
+  color: var(--color-ink-muted);
+}
+
 .exploreText {
   display: flex;
   flex-direction: column;

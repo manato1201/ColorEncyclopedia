@@ -1,6 +1,18 @@
 import Link from "next/link";
 import styles from "./EntranceCards.module.css";
-import { IconArrowRight } from "@/components/icons/Icons";
+import type { ReactElement } from "react";
+import {
+  IconArrowRight,
+  IconCompare,
+  IconCube,
+  IconHueRing,
+  IconPalette,
+  IconQuiz,
+  IconRefresh,
+  IconShapes,
+  IconStar,
+  IconSwatch,
+} from "@/components/icons/Icons";
 
 type Entrance = {
   no: string;
@@ -38,6 +50,19 @@ const EXAM_FIRST: Entrance[] = [
     body: "間違えた問題や、解いてから日がたった問題を、忘れる頃に出し直します。",
   },
 ];
+
+/** 「すべて」の各行の頭に置く線アイコン(意味は文字が持つので、装飾として添える)。 */
+const EXPLORE_ICONS: Record<string, ReactElement> = {
+  "/basics": <IconStar />,
+  "/colors": <IconPalette />,
+  "/shapes": <IconShapes />,
+  "/atlas": <IconHueRing />,
+  "/compare": <IconCompare />,
+  "/mixing": <IconSwatch />,
+  "/exam": <IconQuiz />,
+  "/exam/review": <IconRefresh />,
+  "/3d": <IconCube />,
+};
 
 type ExploreItem = {
   href: string;
@@ -96,6 +121,7 @@ export function EntranceCards({ all }: EntranceCardsProps) {
         {all.map((item) => (
           <li key={item.href}>
             <Link href={item.href} className={styles.exploreLink}>
+              {EXPLORE_ICONS[item.href] ? <span className={styles.exploreIcon}>{EXPLORE_ICONS[item.href]}</span> : null}
               <span className={styles.exploreText}>
                 <span>{item.label}</span>
                 <span className="subtitle">{item.labelEn}</span>
