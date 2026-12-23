@@ -11,6 +11,13 @@ export type UpdateItem = {
  */
 export const UPDATES: UpdateItem[] = [
   {
+    id: "2026-12-23-figure-fixes",
+    date: "2026-12-23",
+    title: "図形の線を読みやすくし、色相環で重なる点をずらして並べた",
+    description:
+      "図形の作図は、線の太さと塗りを段階ごとに分けて、いま引いている線が分かるようにした。配色の色相環は、同じ位置に重なる色を引き出し線でずらして並べた。",
+  },
+  {
     id: "2026-12-18-atlas-name",
     date: "2026-12-18",
     title: "「Atlas」の表記を「色彩アトラス」にそろえた",

@@ -15,6 +15,31 @@ function position(h: number, s: number): [number, number] {
 }
 
 /**
+ * 点を描く位置。同じ色相・彩度の色(無彩色の組など)は重なって番号が読めないので、
+ * まとまりの中心のまわりに輪にして並べる。moved は本来の位置から動かした点。
+ */
+function spread(points: [number, number][]) {
+  const groups: number[][] = [];
+  points.forEach(([x, y], i) => {
+    const near = groups.find((g) => Math.hypot(points[g[0]][0] - x, points[g[0]][1] - y) < 6);
+    if (near) near.push(i);
+    else groups.push([i]);
+  });
+  const placed = points.map(([x, y]) => ({ x, y, moved: false }));
+  for (const group of groups) {
+    if (group.length < 2) continue;
+    const cx = group.reduce((a, i) => a + points[i][0], 0) / group.length;
+    const cy = group.reduce((a, i) => a + points[i][1], 0) / group.length;
+    const ring = Math.max(5, (group.length * 4.8) / Math.PI);
+    group.forEach((i, k) => {
+      const rad = (2 * Math.PI * k) / group.length - Math.PI / 2;
+      placed[i] = { x: cx + ring * Math.cos(rad), y: cy + ring * Math.sin(rad), moved: true };
+    });
+  }
+  return placed;
+}
+
+/**
  * パレットの色を、色相(角度)・彩度(中心からの距離)の円の上に並べ、明度を棒で見せる。
  * 複数色で見せる用語(グレーディング・光の用語、季節の配色)の可視化。数値はHEXからの単一の変換で出す。
  * 円の地は中立灰で、テーマ色で変えない。
@@ -34,6 +59,9 @@ export function PaletteWheelVisualizer({
   const meanV = Math.round(
     values.reduce((a, v) => a + v.hsv.v, 0) / values.length,
   );
+
+  const origins = values.map((v) => position(v.hsv.h, v.hsv.s));
+  const dots = spread(origins);
 
   return (
     <div className={styles.visualizer}>
@@ -82,9 +110,12 @@ export function PaletteWheelVisualizer({
           270°
         </text>
         {values.map((v, index) => {
-          const [x, y] = position(v.hsv.h, v.hsv.s);
+          const { x, y, moved } = dots[index];
           return (
             <g key={`${v.name}-${v.hex}`}>
+              {moved ? (
+                <line x1={origins[index][0]} y1={origins[index][1]} x2={x} y2={y} className={styles.leader} />
+              ) : null}
               <circle
                 cx={x}
                 cy={y}
@@ -126,6 +157,7 @@ export function PaletteWheelVisualizer({
         彩度の平均 <span className="num">{meanS}%</span>、明度の平均{" "}
         <span className="num">{meanV}%</span>
         (HSV。棒は明度V)。円の中心に近いほど低彩度で、外側ほど鮮やかな色。
+        {dots.some((d) => d.moved) ? "同じ位置に重なる色は、引き出し線でずらして並べています。" : ""}
       </p>
     </div>
   );

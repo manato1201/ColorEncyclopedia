@@ -113,3 +113,9 @@
       ". bar bar";
   }
 }
+
+/* 重なりを避けて動かした点と、本来の位置を結ぶ線 */
+.leader {
+  stroke: var(--color-text-muted);
+  stroke-width: 0.4;
+}
